@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="ORTHODOXY — المنصة الأرثوذكسية العالمية للمعرفة" />
     <meta name="theme-color" content="#10131B" />
-    <meta name="author" content="Gergis Al-Abadati" />
-    <meta name="copyright" content="© 2026 Gergis Al-Abadati. All rights reserved." />
     <title>ORTHODOXY</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,19 +13,8 @@
       rel="stylesheet"
     />
   </head>
-  <body style="background:#10131b">
-    <div id="root"><p id="boot" style="font:1.1rem system-ui,sans-serif;color:#c6a45c;text-align:center;padding:4rem 1rem">✠ ORTHODOXY — جارِ التحميل…</p></div>
-    <noscript><p style="color:#c6a45c;text-align:center;padding:2rem">يحتاج الموقع إلى تفعيل JavaScript.</p></noscript>
-    <script>
-      // إن بقيت شاشة التحميل بعد انهيار مبكر نعرض سببه بدل شاشة سوداء صامتة
-      window.addEventListener('error', function (e) {
-        var b = document.getElementById('boot');
-        if (!b) return;
-        var t = e.target;
-        if (t && t !== window && (t.src || t.href)) b.textContent = 'تعذّر تحميل الملف: ' + (t.src || t.href) + ' — الموقع لم يُبنَ أو لم يُنشر بشكل صحيح (يجب نشر مجلد dist الناتج عن npm run build).';
-        else b.textContent = 'تعذّر تشغيل الموقع: ' + (e.message || 'خطأ غير معروف');
-      }, true);
-    </script>
+  <body>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
