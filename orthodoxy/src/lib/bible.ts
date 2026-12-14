@@ -1,5 +1,6 @@
 import type { Lang } from '../i18n';
 import type { VerseRef } from '../data/verses';
+import { loadEmbedded } from './data';
 
 export interface BibleBook {
   slug: string;
@@ -21,10 +22,14 @@ let booksPromise: Promise<BibleBook[]> | null = null;
 const bookCache = new Map<string, Promise<BookText>>();
 
 export function loadBooks(): Promise<BibleBook[]> {
-  booksPromise ??= fetch(url('books.json')).then((r) => {
-    if (!r.ok) throw new Error('books.json');
-    return r.json();
-  });
+  booksPromise ??= loadEmbedded().then((emb) =>
+    emb
+      ? emb.books
+      : fetch(url('books.json')).then((r) => {
+          if (!r.ok) throw new Error('books.json');
+          return r.json() as Promise<BibleBook[]>;
+        }),
+  );
   return booksPromise;
 }
 
@@ -33,9 +38,16 @@ export function loadBook(lang: Lang, slug: string): Promise<BookText> {
   if (!bookCache.has(key)) {
     bookCache.set(
       key,
-      fetch(url(`${lang}/${slug}.json`)).then((r) => {
-        if (!r.ok) throw new Error(key);
-        return r.json();
+      loadEmbedded().then((emb) => {
+        if (emb) {
+          const bt = emb[lang][slug];
+          if (!bt) throw new Error(key);
+          return bt;
+        }
+        return fetch(url(`${lang}/${slug}.json`)).then((r) => {
+          if (!r.ok) throw new Error(key);
+          return r.json() as Promise<BookText>;
+        });
       }),
     );
   }

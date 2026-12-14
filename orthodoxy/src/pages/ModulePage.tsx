@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import DailyWord from '../components/DailyWord';
 import FatherQuoteCard from '../components/FatherQuoteCard';
 import VerseBlock from '../components/VerseBlock';
 import { ArticleCard } from './Articles';
@@ -9,7 +10,7 @@ import { CHURCHES, FATHERS, SAINTS, type Person } from '../data/people';
 import type { VerseRef } from '../data/verses';
 import { useLang } from '../hooks/useLang';
 import type { ModuleDef } from '../lib/modules';
-import { pickQuote, pickVerseRef, today } from '../lib/daily';
+import { pickVerseRef, today } from '../lib/daily';
 
 const PRAYERS: { ar: string; en: string; ref: VerseRef }[] = [
   { ar: 'الصلاة الربانية', en: 'The Lord’s Prayer', ref: { book: 'matthew', chapter: 6, from: 9, to: 13 } },
@@ -82,7 +83,8 @@ export default function ModulePage({ module: m }: { module: ModuleDef }) {
 
       {m.id === 'fathers' && (
         <>
-          <Section title={t.fatherOfDay}><FatherQuoteCard q={pickQuote(d)} /></Section>
+          <Section title={t.fatherOfDay}><DailyWord /></Section>
+          <p><Link className="btn btn-primary" to={to('/quotes')}>{t.openQuotesLib}</Link></p>
           <Section title={ar ? 'قائمة الآباء' : 'The Fathers'}><PersonCards list={FATHERS} /></Section>
           <Section title={ar ? 'اقتباسات موثقة' : 'Documented quotations'}>
             {FATHER_QUOTES.map((q) => <FatherQuoteCard key={q.id} q={q} />)}
@@ -169,7 +171,7 @@ export default function ModulePage({ module: m }: { module: ModuleDef }) {
         <Section title={ar ? 'استمع' : 'Listen'}>
           <p className="dim">{ar ? 'لا نستضيف تسجيلات إلا بعد توثيق حقوقها. حاليًا يمكنك الاستماع إلى آية اليوم وكلمة الآباء بصوت المتصفح (يعتمد على أصوات جهازك).' : 'We host recordings only once their rights are documented. For now you can listen to the daily verse and the Fathers’ word using your browser’s voice (depends on your device).'}</p>
           <VerseBlock verseRef={pickVerseRef(d)} />
-          <FatherQuoteCard q={pickQuote(d)} />
+          <DailyWord />
         </Section>
       )}
 

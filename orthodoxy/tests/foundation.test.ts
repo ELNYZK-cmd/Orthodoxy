@@ -64,3 +64,19 @@ describe('katameros proxy route', () => {
     expect(await handleKatameros(new URL('https://x.test/bible'))).toBeNull();
   });
 });
+
+import { safeAvatar } from '../src/lib/profiles';
+describe('profiles', () => {
+  it('accepts only generated jpeg data urls', () => {
+    expect(safeAvatar('data:image/jpeg;base64,/9j/AAA=')).not.toBeNull();
+    expect(safeAvatar('javascript:alert(1)')).toBeNull();
+    expect(safeAvatar('https://x/y.png')).toBeNull();
+    expect(safeAvatar(null)).toBeNull();
+  });
+  it('profile strings exist in both languages', () => {
+    for (const k of ['profileTitle', 'profileName', 'profileBio', 'profileSave']) {
+      expect((ar as unknown as Record<string, string>)[k]).toBeTruthy();
+      expect((en as unknown as Record<string, string>)[k]).toBeTruthy();
+    }
+  });
+});

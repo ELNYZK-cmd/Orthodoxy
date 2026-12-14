@@ -2,9 +2,12 @@ import { FormEvent, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ARTICLES } from '../data/articles';
 import { FATHER_QUOTES } from '../data/quotes';
+import PatristicCard from '../components/PatristicCard';
+import { loadPatristic, matches } from '../lib/patristic';
 import { useAsync } from '../hooks/useAsync';
 import { useLang } from '../hooks/useLang';
-import { publicName, useAuth } from '../lib/auth';
+import { useAuth } from '../lib/auth';
+import { ProfileEditor } from './Profile';
 import { bookName, normalize, searchBible } from '../lib/bible';
 
 export function SearchPage() {
@@ -15,6 +18,8 @@ export function SearchPage() {
   const bible = useAsync(() => (nq.length >= 2 ? searchBible(lang, q, 40) : Promise.resolve(null)), [q, lang]);
   const arts = nq.length < 2 ? [] : ARTICLES.filter((a) =>
     normalize(JSON.stringify([a.titleAr, a.titleEn, a.summaryAr, a.body]) + (a.html ?? '').replace(/<[^>]+>/g, ' ')).includes(nq));
+  const pat = useAsync(loadPatristic, []);
+  const patHits = nq.length < 2 || !pat.data ? [] : pat.data.items.filter((i) => matches(i, q)).slice(0, 20);
   const fathers = nq.length < 2 ? [] : FATHER_QUOTES.filter((f) => normalize(f.en + ' ' + f.ar).includes(nq));
   return (
     <div className="container">
@@ -41,6 +46,7 @@ export function SearchPage() {
       </section>
       <section className="section">
         <h2>{t.inFathers}</h2>
+        {patHits.map((i) => pat.data && <PatristicCard key={i.id} item={i} authors={pat.data.authors} />)}
         {fathers.length ? fathers.map((f) => <p className="hit" key={f.id} lang="en" dir="ltr">{f.en} — {f.workEn}, {f.locEn}</p>) : <p className="dim">{t.none}</p>}
       </section>
     </div>
@@ -49,7 +55,7 @@ export function SearchPage() {
 
 export function AccountPage() {
   const { t } = useLang();
-  const { session, configured, signIn, signUp, signOut } = useAuth();
+  const { session, configured, signIn, signUp, signOut, shownName } = useAuth();
   const [mode, setMode] = useState<'in' | 'up'>('in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -71,7 +77,8 @@ export function AccountPage() {
       {!configured && <p className="empty">{t.authNotConfigured}</p>}
       {configured && session && (
         <section className="section">
-          <p>{t.signedInAs}: <strong>{publicName(session.user.email)}</strong></p>
+          <p>{t.signedInAs}: <strong>{shownName}</strong></p>
+          <ProfileEditor />
           <button className="btn" type="button" onClick={() => void signOut()}>{t.signOut}</button>
         </section>
       )}
