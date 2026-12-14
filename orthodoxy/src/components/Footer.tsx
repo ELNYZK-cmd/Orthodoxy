@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../hooks/useLang';
 import { MODULES } from '../lib/modules';
-import { FIRST_YEAR, OWNER } from '../lib/site';
 import { isSupabaseConfigured } from '../lib/supabase';
 
 export default function Footer() {
@@ -21,10 +20,7 @@ export default function Footer() {
         <p>
           {t.dbStatus}: {isSupabaseConfigured ? t.dbConnected : t.dbNotConfigured}
         </p>
-        <p className="copyright">
-          © {FIRST_YEAR} <strong>{OWNER}</strong> — {t.copyrightLine}
-        </p>
-        <p className="note">{t.thirdParty}</p>
+        <p>© ORTHODOXY</p>
       </div>
     </footer>
   );

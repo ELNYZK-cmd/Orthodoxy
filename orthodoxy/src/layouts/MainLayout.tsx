@@ -11,9 +11,9 @@ export default function MainLayout() {
 
   return (
     <>
-      <button type="button" className="skip" onClick={() => { const m = document.getElementById('main'); m?.setAttribute('tabindex', '-1'); m?.focus(); }}>
+      <a className="skip" href="#main">
         {t.skip}
-      </button>
+      </a>
       <Header theme={theme} onToggleTheme={toggle} />
       <main id="main">
         <Outlet />
