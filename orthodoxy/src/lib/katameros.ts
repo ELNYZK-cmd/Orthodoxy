@@ -69,10 +69,3 @@ export function parseGospel(raw: unknown): DayGospel {
     passages: out.map(({ liturgy: _l, ...p }) => p),
   };
 }
-
-/** في الملف المستقل لا يوجد Worker، فنطلب الخدمة مباشرة (CORS مفتوح عندها). */
-export function katamerosUrl(d: { y: number; m: number; d: number }, single: boolean): string {
-  return single
-    ? `https://api.katameros.app/readings/gregorian/${dateParam(d)}?languageId=${KATAMEROS_LANGUAGE_ID}&bibleId=${KATAMEROS_BIBLE_ID}`
-    : katamerosPath(d);
-}

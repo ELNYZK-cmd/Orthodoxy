@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import GospelOfDay from '../components/GospelOfDay';
-import DailyWord from '../components/DailyWord';
+import FatherQuoteCard from '../components/FatherQuoteCard';
 import VerseBlock from '../components/VerseBlock';
 import { ArticleCard } from './Articles';
 import { ARTICLES } from '../data/articles';
 import { useLang } from '../hooks/useLang';
 import { MODULES } from '../lib/modules';
 import { formatGregorian, gregorianToCoptic, COPTIC_MONTHS_AR, COPTIC_MONTHS_EN } from '../lib/calendar';
-import { pickVerseRef, today } from '../lib/daily';
+import { pickQuote, pickVerseRef, today } from '../lib/daily';
 
 export default function Home() {
   const { lang, t, to } = useLang();
@@ -26,7 +26,7 @@ export default function Home() {
           <p>{t.heroText}</p>
           <p className="dim">{formatGregorian(d, lang)} — {c.d} {months[c.m - 1]} {c.y}</p>
           <Link className="btn btn-primary" to={to('/bible')}>{t.fullBible}</Link>{' '}
-          <button className="btn" type="button" onClick={() => document.getElementById('sections')?.scrollIntoView({ behavior: 'smooth' })}>{t.explore}</button>
+          <a className="btn" href="#sections">{t.explore}</a>
         </div>
       </section>
 
@@ -35,7 +35,7 @@ export default function Home() {
           <h2>{t.daily}</h2>
           <div className="two">
             <div><h3>{t.verseOfDay}</h3><VerseBlock verseRef={pickVerseRef(d)} /></div>
-            <div><h3>{t.fatherOfDay}</h3><DailyWord /></div>
+            <div><h3>{t.fatherOfDay}</h3><FatherQuoteCard q={pickQuote(d)} /></div>
           </div>
           <h3>{t.gospelTitle}</h3>
           <GospelOfDay limit={1} />

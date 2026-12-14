@@ -1,7 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from './supabase';
-import { getProfile, type Profile } from './profiles';
 
 /** يخفي عنوان البريد: يُظهر ما قبل @ فقط (الموقع القديم كان يعرض البريد كاملًا للعامة). */
 export function publicName(raw: string | null | undefined): string {
@@ -13,10 +12,6 @@ export function publicName(raw: string | null | undefined): string {
 interface AuthCtx {
   session: Session | null;
   configured: boolean;
-  profile: Profile | null;
-  /** الاسم الذي يُعرض للعامة: اسم الملف الشخصي أو ما قبل @ من البريد */
-  shownName: string;
-  refreshProfile(): Promise<void>;
   signIn(email: string, password: string): Promise<string | null>;
   signUp(email: string, password: string): Promise<string | null>;
   signOut(): Promise<void>;
@@ -25,9 +20,6 @@ interface AuthCtx {
 const Ctx = createContext<AuthCtx>({
   session: null,
   configured: false,
-  profile: null,
-  shownName: '',
-  refreshProfile: async () => undefined,
   signIn: async () => 'not_configured',
   signUp: async () => 'not_configured',
   signOut: async () => undefined,
@@ -35,12 +27,6 @@ const Ctx = createContext<AuthCtx>({
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const uid = session?.user.id;
-  const refreshProfile = useCallback(async () => {
-    setProfile(uid ? await getProfile(uid).catch(() => null) : null);
-  }, [uid]);
-  useEffect(() => { void refreshProfile(); }, [refreshProfile]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -53,9 +39,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       session,
       configured: isSupabaseConfigured,
-      profile,
-      shownName: profile?.display_name?.trim() || publicName(session?.user.email),
-      refreshProfile,
       async signIn(email, password) {
         if (!supabase) return 'not_configured';
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -71,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (supabase) await supabase.auth.signOut();
       },
     }),
-    [session, profile, refreshProfile],
+    [session],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

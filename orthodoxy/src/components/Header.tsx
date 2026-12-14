@@ -1,7 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../lib/auth';
-import Avatar from './Avatar';
+import { publicName, useAuth } from '../lib/auth';
 import { useLang } from '../hooks/useLang';
 import { LANGS, stripLang, localePath } from '../i18n';
 import { MODULES } from '../lib/modules';
@@ -17,7 +16,7 @@ export default function Header({ theme, onToggleTheme }: Props) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [q, setQ] = useState('');
-  const { session, profile, shownName } = useAuth();
+  const { session } = useAuth();
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -51,7 +50,7 @@ export default function Header({ theme, onToggleTheme }: Props) {
             {theme === 'dark' ? t.light : t.dark}
           </button>
           <Link className="btn btn-primary" to={to('/account')}>
-            {session ? <><Avatar src={profile?.avatar_url} name={shownName} size={22} /> {shownName}</> : t.signIn}
+            {session ? publicName(session.user.email) : t.signIn}
           </Link>
         </div>
         <nav className="nav" aria-label={t.menu}>
