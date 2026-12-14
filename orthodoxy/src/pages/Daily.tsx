@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import GospelOfDay from '../components/GospelOfDay';
-import DailyWord from '../components/DailyWord';
+import FatherQuoteCard from '../components/FatherQuoteCard';
 import VerseBlock from '../components/VerseBlock';
 import { useLang } from '../hooks/useLang';
 import { formatGregorian, gregorianToCoptic, COPTIC_MONTHS_AR, COPTIC_MONTHS_EN } from '../lib/calendar';
-import { pickVerseRef, today } from '../lib/daily';
+import { pickQuote, pickVerseRef, today } from '../lib/daily';
 
 export function DailyPage() {
   const { lang, t, to } = useLang();
@@ -24,7 +24,7 @@ export function DailyPage() {
       </section>
       <section className="section">
         <h2>{t.fatherOfDay}</h2>
-        <DailyWord />
+        <FatherQuoteCard q={pickQuote(d)} />
       </section>
       <section className="section">
         <h2>{t.gospelTitle}</h2>

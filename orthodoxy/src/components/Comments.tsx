@@ -2,17 +2,14 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '../hooks/useLang';
 import { publicName, useAuth } from '../lib/auth';
-import Avatar from './Avatar';
-import { getProfiles, type Profile } from '../lib/profiles';
 import { supabase } from '../lib/supabase';
 
-interface Row { id: string | number; user_id: string | null; display_name: string | null; content: string; created_at: string }
+interface Row { id: string | number; display_name: string | null; content: string; created_at: string }
 
 /** تعليقات المقال على جدول comments الحالي (article_slug / display_name / content). */
 export default function Comments({ slug }: { slug: string }) {
   const { lang, t, to } = useLang();
-  const { session, configured, shownName } = useAuth();
-  const [profiles, setProfiles] = useState<Record<string, Profile>>({});
+  const { session, configured } = useAuth();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState('');
@@ -22,16 +19,11 @@ export default function Comments({ slug }: { slug: string }) {
     if (!supabase) return;
     const { data, error } = await supabase
       .from('comments')
-      .select('id, user_id, display_name, content, created_at')
+      .select('id, display_name, content, created_at')
       .eq('article_slug', slug)
       .order('created_at', { ascending: true });
     if (error) setFailed(true);
-    else {
-      const list = (data ?? []) as Row[];
-      setFailed(false); setRows(list);
-      const ids = [...new Set(list.map((r) => r.user_id).filter((x): x is string => !!x))];
-      setProfiles(await getProfiles(ids).catch(() => ({})));
-    }
+    else { setFailed(false); setRows((data ?? []) as Row[]); }
   }, [slug]);
 
   useEffect(() => { setRows(null); void load(); }, [load]);
@@ -44,7 +36,7 @@ export default function Comments({ slug }: { slug: string }) {
     const { error } = await supabase.from('comments').insert({
       article_slug: slug,
       user_id: session.user.id,
-      display_name: shownName,
+      display_name: publicName(session.user.email),
       content,
     });
     setBusy(false);
@@ -52,8 +44,6 @@ export default function Comments({ slug }: { slug: string }) {
     setText('');
     void load();
   };
-
-  const name = (c: Row) => (c.user_id && profiles[c.user_id]?.display_name) || publicName(c.display_name);
 
   return (
     <section className="comments" aria-label={t.commentsTitle}>
@@ -64,13 +54,8 @@ export default function Comments({ slug }: { slug: string }) {
       {rows && rows.length === 0 && <p className="dim">{t.commentsEmpty}</p>}
       {rows?.map((c) => (
         <div className="comment" key={c.id}>
-          <Avatar src={c.user_id ? profiles[c.user_id]?.avatar_url : null} name={name(c)} size={36} />
-          <div className="comment-main">
-            <div className="meta">
-              {c.user_id ? <Link to={to(`/u/${c.user_id}`)}>{name(c) || t.guest}</Link> : (name(c) || t.guest)} · {new Date(c.created_at).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB')}
-            </div>
-            <div className="body">{c.content}</div>
-          </div>
+          <div className="meta">{publicName(c.display_name) || t.guest} · {new Date(c.created_at).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB')}</div>
+          <div className="body">{c.content}</div>
         </div>
       ))}
       {configured && (session ? (

@@ -10,7 +10,6 @@ import { LEGACY_ARTICLES } from '../src/data/legacyArticles';
 import { LEGACY_QUOTES } from '../src/data/legacyQuotes';
 import { publicName } from '../src/lib/auth';
 import { legacyHashTarget } from '../src/lib/legacy';
-import { matches, pickPatristic, verifiedOnly, type PatristicData } from '../src/lib/patristic';
 import { pickQuote, pickVerseRef } from '../src/lib/daily';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../public/data/bible/${p}`, import.meta.url), 'utf8'));
@@ -155,48 +154,5 @@ describe('imported legacy content', () => {
     expect(publicName('someone@example.com')).toBe('someone');
     expect(publicName('اسم')).toBe('اسم');
     expect(publicName(null)).toBe('');
-  });
-});
-
-describe('patristic quotation library', () => {
-  const data = JSON.parse(readFileSync(new URL('../public/data/patristic.json', import.meta.url), 'utf8')) as PatristicData;
-  const by = (t: string) => data.items.filter((i) => i.t === t);
-  it('keeps the tiers honest: only quotes matched in a source file are verified', () => {
-    expect(data.items).toHaveLength(359); // 365 بعد حذف 6 مكررات حددها الملف نفسه
-    expect(new Set(data.items.map((i) => i.id)).size).toBe(data.items.length);
-    for (const i of by('verified')) {
-      expect(i.f, `quote ${i.id} lacks matched file`).toBeTruthy();
-      expect(i.u).toMatch(/^https:\/\//);
-    }
-    for (const i of [...by('paraphrase'), ...by('pending')]) expect(i.f).toBeUndefined();
-    expect(by('verified').length + by('paraphrase').length + by('pending').length).toBe(data.items.length);
-  });
-  it('every item has both languages, a source and a known author', () => {
-    for (const i of data.items) {
-      expect(i.q.en && i.q.ar && i.s.en && i.r && i.u).toBeTruthy();
-      expect(data.authors[i.k], i.k).toBeTruthy();
-    }
-  });
-  it('the daily word is drawn from verified quotes only and is stable per date', () => {
-    const d = { y: 2026, m: 12, d: 14 };
-    const a = pickPatristic(data.items, d)!;
-    expect(a.t).toBe('verified');
-    expect(pickPatristic(data.items, { ...d })!.id).toBe(a.id);
-    expect(pickPatristic(data.items, { y: 2026, m: 12, d: 15 })!.id).not.toBe(a.id);
-    expect(verifiedOnly(data.items).every((i) => i.t === 'verified')).toBe(true);
-  });
-  it('search matches Arabic and English text', () => {
-    const i = by('verified')[0];
-    expect(matches(i, i.q.en.slice(0, 12))).toBe(true);
-    expect(matches(i, 'zzzzqqqq')).toBe(false);
-  });
-});
-
-describe('copyright', () => {
-  it('names the owner in the site config and in index.html', () => {
-    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-    expect(html).toContain('Gergis Al-Abadati');
-    const site = readFileSync(new URL('../src/lib/site.ts', import.meta.url), 'utf8');
-    expect(site).toContain("OWNER = 'Gergis Al-Abadati'");
   });
 });
