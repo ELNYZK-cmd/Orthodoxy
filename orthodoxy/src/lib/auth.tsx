@@ -1,0 +1,63 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { isSupabaseConfigured, supabase } from './supabase';
+
+/** يخفي عنوان البريد: يُظهر ما قبل @ فقط (الموقع القديم كان يعرض البريد كاملًا للعامة). */
+export function publicName(raw: string | null | undefined): string {
+  const v = (raw ?? '').trim();
+  if (!v) return '';
+  return v.includes('@') ? v.split('@')[0] : v;
+}
+
+interface AuthCtx {
+  session: Session | null;
+  configured: boolean;
+  signIn(email: string, password: string): Promise<string | null>;
+  signUp(email: string, password: string): Promise<string | null>;
+  signOut(): Promise<void>;
+}
+
+const Ctx = createContext<AuthCtx>({
+  session: null,
+  configured: false,
+  signIn: async () => 'not_configured',
+  signUp: async () => 'not_configured',
+  signOut: async () => undefined,
+});
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const value = useMemo<AuthCtx>(
+    () => ({
+      session,
+      configured: isSupabaseConfigured,
+      async signIn(email, password) {
+        if (!supabase) return 'not_configured';
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        return error ? error.message : null;
+      },
+      async signUp(email, password) {
+        if (!supabase) return 'not_configured';
+        const { data, error } = await supabase.auth.signUp({ email, password });
+        if (error) return error.message;
+        return data.session ? null : 'confirm_email';
+      },
+      async signOut() {
+        if (supabase) await supabase.auth.signOut();
+      },
+    }),
+    [session],
+  );
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export const useAuth = () => useContext(Ctx);
