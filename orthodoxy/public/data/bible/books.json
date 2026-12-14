@@ -1,0 +1,596 @@
+[
+ {
+  "slug": "genesis",
+  "pos": 1,
+  "t": "OT",
+  "ar": "التكوين",
+  "en": "Genesis",
+  "ch": 50,
+  "chEn": 50
+ },
+ {
+  "slug": "exodus",
+  "pos": 2,
+  "t": "OT",
+  "ar": "الخروج",
+  "en": "Exodus",
+  "ch": 40,
+  "chEn": 40
+ },
+ {
+  "slug": "leviticus",
+  "pos": 3,
+  "t": "OT",
+  "ar": "اللاويين",
+  "en": "Leviticus",
+  "ch": 27,
+  "chEn": 27
+ },
+ {
+  "slug": "numbers",
+  "pos": 4,
+  "t": "OT",
+  "ar": "العدد",
+  "en": "Numbers",
+  "ch": 36,
+  "chEn": 36
+ },
+ {
+  "slug": "deuteronomy",
+  "pos": 5,
+  "t": "OT",
+  "ar": "التثنية",
+  "en": "Deuteronomy",
+  "ch": 34,
+  "chEn": 34
+ },
+ {
+  "slug": "joshua",
+  "pos": 6,
+  "t": "OT",
+  "ar": "يشوع",
+  "en": "Joshua",
+  "ch": 24,
+  "chEn": 24
+ },
+ {
+  "slug": "judges",
+  "pos": 7,
+  "t": "OT",
+  "ar": "القضاة",
+  "en": "Judges",
+  "ch": 21,
+  "chEn": 21
+ },
+ {
+  "slug": "ruth",
+  "pos": 8,
+  "t": "OT",
+  "ar": "راعوث",
+  "en": "Ruth",
+  "ch": 4,
+  "chEn": 4
+ },
+ {
+  "slug": "1-samuel",
+  "pos": 9,
+  "t": "OT",
+  "ar": "صموئيل الأول",
+  "en": "1 Samuel",
+  "ch": 31,
+  "chEn": 31
+ },
+ {
+  "slug": "2-samuel",
+  "pos": 10,
+  "t": "OT",
+  "ar": "صموئيل الثاني",
+  "en": "2 Samuel",
+  "ch": 24,
+  "chEn": 24
+ },
+ {
+  "slug": "1-kings",
+  "pos": 11,
+  "t": "OT",
+  "ar": "الملوك الأول",
+  "en": "1 Kings",
+  "ch": 22,
+  "chEn": 22
+ },
+ {
+  "slug": "2-kings",
+  "pos": 12,
+  "t": "OT",
+  "ar": "الملوك الثاني",
+  "en": "2 Kings",
+  "ch": 25,
+  "chEn": 25
+ },
+ {
+  "slug": "1-chronicles",
+  "pos": 13,
+  "t": "OT",
+  "ar": "أخبار الأيام الأول",
+  "en": "1 Chronicles",
+  "ch": 29,
+  "chEn": 29
+ },
+ {
+  "slug": "2-chronicles",
+  "pos": 14,
+  "t": "OT",
+  "ar": "أخبار الأيام الثاني",
+  "en": "2 Chronicles",
+  "ch": 36,
+  "chEn": 36
+ },
+ {
+  "slug": "ezra",
+  "pos": 15,
+  "t": "OT",
+  "ar": "عزرا",
+  "en": "Ezra",
+  "ch": 10,
+  "chEn": 10
+ },
+ {
+  "slug": "nehemiah",
+  "pos": 16,
+  "t": "OT",
+  "ar": "نحميا",
+  "en": "Nehemiah",
+  "ch": 13,
+  "chEn": 13
+ },
+ {
+  "slug": "esther",
+  "pos": 17,
+  "t": "OT",
+  "ar": "أستير",
+  "en": "Esther",
+  "ch": 10,
+  "chEn": 10
+ },
+ {
+  "slug": "job",
+  "pos": 18,
+  "t": "OT",
+  "ar": "أيوب",
+  "en": "Job",
+  "ch": 42,
+  "chEn": 42
+ },
+ {
+  "slug": "psalms",
+  "pos": 19,
+  "t": "OT",
+  "ar": "المزامير",
+  "en": "Psalms",
+  "ch": 150,
+  "chEn": 150
+ },
+ {
+  "slug": "proverbs",
+  "pos": 20,
+  "t": "OT",
+  "ar": "الأمثال",
+  "en": "Proverbs",
+  "ch": 31,
+  "chEn": 31
+ },
+ {
+  "slug": "ecclesiastes",
+  "pos": 21,
+  "t": "OT",
+  "ar": "الجامعة",
+  "en": "Ecclesiastes",
+  "ch": 12,
+  "chEn": 12
+ },
+ {
+  "slug": "song-of-solomon",
+  "pos": 22,
+  "t": "OT",
+  "ar": "نشيد الأنشاد",
+  "en": "Song of Solomon",
+  "ch": 8,
+  "chEn": 8
+ },
+ {
+  "slug": "isaiah",
+  "pos": 23,
+  "t": "OT",
+  "ar": "إشعياء",
+  "en": "Isaiah",
+  "ch": 66,
+  "chEn": 66
+ },
+ {
+  "slug": "jeremiah",
+  "pos": 24,
+  "t": "OT",
+  "ar": "إرميا",
+  "en": "Jeremiah",
+  "ch": 52,
+  "chEn": 52
+ },
+ {
+  "slug": "lamentations",
+  "pos": 25,
+  "t": "OT",
+  "ar": "مراثي إرميا",
+  "en": "Lamentations",
+  "ch": 5,
+  "chEn": 5
+ },
+ {
+  "slug": "ezekiel",
+  "pos": 26,
+  "t": "OT",
+  "ar": "حزقيال",
+  "en": "Ezekiel",
+  "ch": 48,
+  "chEn": 48
+ },
+ {
+  "slug": "daniel",
+  "pos": 27,
+  "t": "OT",
+  "ar": "دانيال",
+  "en": "Daniel",
+  "ch": 12,
+  "chEn": 12
+ },
+ {
+  "slug": "hosea",
+  "pos": 28,
+  "t": "OT",
+  "ar": "هوشع",
+  "en": "Hosea",
+  "ch": 14,
+  "chEn": 14
+ },
+ {
+  "slug": "joel",
+  "pos": 29,
+  "t": "OT",
+  "ar": "يوئيل",
+  "en": "Joel",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "amos",
+  "pos": 30,
+  "t": "OT",
+  "ar": "عاموس",
+  "en": "Amos",
+  "ch": 9,
+  "chEn": 9
+ },
+ {
+  "slug": "obadiah",
+  "pos": 31,
+  "t": "OT",
+  "ar": "عوبديا",
+  "en": "Obadiah",
+  "ch": 1,
+  "chEn": 1
+ },
+ {
+  "slug": "jonah",
+  "pos": 32,
+  "t": "OT",
+  "ar": "يونان",
+  "en": "Jonah",
+  "ch": 4,
+  "chEn": 4
+ },
+ {
+  "slug": "micah",
+  "pos": 33,
+  "t": "OT",
+  "ar": "ميخا",
+  "en": "Micah",
+  "ch": 7,
+  "chEn": 7
+ },
+ {
+  "slug": "nahum",
+  "pos": 34,
+  "t": "OT",
+  "ar": "ناحوم",
+  "en": "Nahum",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "habakkuk",
+  "pos": 35,
+  "t": "OT",
+  "ar": "حبقوق",
+  "en": "Habakkuk",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "zephaniah",
+  "pos": 36,
+  "t": "OT",
+  "ar": "صفنيا",
+  "en": "Zephaniah",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "haggai",
+  "pos": 37,
+  "t": "OT",
+  "ar": "حجي",
+  "en": "Haggai",
+  "ch": 2,
+  "chEn": 2
+ },
+ {
+  "slug": "zechariah",
+  "pos": 38,
+  "t": "OT",
+  "ar": "زكريا",
+  "en": "Zechariah",
+  "ch": 14,
+  "chEn": 14
+ },
+ {
+  "slug": "malachi",
+  "pos": 39,
+  "t": "OT",
+  "ar": "ملاخي",
+  "en": "Malachi",
+  "ch": 4,
+  "chEn": 4
+ },
+ {
+  "slug": "matthew",
+  "pos": 40,
+  "t": "NT",
+  "ar": "متى",
+  "en": "Matthew",
+  "ch": 28,
+  "chEn": 28
+ },
+ {
+  "slug": "mark",
+  "pos": 41,
+  "t": "NT",
+  "ar": "مرقس",
+  "en": "Mark",
+  "ch": 16,
+  "chEn": 16
+ },
+ {
+  "slug": "luke",
+  "pos": 42,
+  "t": "NT",
+  "ar": "لوقا",
+  "en": "Luke",
+  "ch": 24,
+  "chEn": 24
+ },
+ {
+  "slug": "john",
+  "pos": 43,
+  "t": "NT",
+  "ar": "يوحنا",
+  "en": "John",
+  "ch": 21,
+  "chEn": 21
+ },
+ {
+  "slug": "acts",
+  "pos": 44,
+  "t": "NT",
+  "ar": "أعمال الرسل",
+  "en": "Acts",
+  "ch": 28,
+  "chEn": 28
+ },
+ {
+  "slug": "romans",
+  "pos": 45,
+  "t": "NT",
+  "ar": "رومية",
+  "en": "Romans",
+  "ch": 16,
+  "chEn": 16
+ },
+ {
+  "slug": "1-corinthians",
+  "pos": 46,
+  "t": "NT",
+  "ar": "كورنثوس الأولى",
+  "en": "1 Corinthians",
+  "ch": 16,
+  "chEn": 16
+ },
+ {
+  "slug": "2-corinthians",
+  "pos": 47,
+  "t": "NT",
+  "ar": "كورنثوس الثانية",
+  "en": "2 Corinthians",
+  "ch": 13,
+  "chEn": 13
+ },
+ {
+  "slug": "galatians",
+  "pos": 48,
+  "t": "NT",
+  "ar": "غلاطية",
+  "en": "Galatians",
+  "ch": 6,
+  "chEn": 6
+ },
+ {
+  "slug": "ephesians",
+  "pos": 49,
+  "t": "NT",
+  "ar": "أفسس",
+  "en": "Ephesians",
+  "ch": 6,
+  "chEn": 6
+ },
+ {
+  "slug": "philippians",
+  "pos": 50,
+  "t": "NT",
+  "ar": "فيلبي",
+  "en": "Philippians",
+  "ch": 4,
+  "chEn": 4
+ },
+ {
+  "slug": "colossians",
+  "pos": 51,
+  "t": "NT",
+  "ar": "كولوسي",
+  "en": "Colossians",
+  "ch": 4,
+  "chEn": 4
+ },
+ {
+  "slug": "1-thessalonians",
+  "pos": 52,
+  "t": "NT",
+  "ar": "تسالونيكي الأولى",
+  "en": "1 Thessalonians",
+  "ch": 5,
+  "chEn": 5
+ },
+ {
+  "slug": "2-thessalonians",
+  "pos": 53,
+  "t": "NT",
+  "ar": "تسالونيكي الثانية",
+  "en": "2 Thessalonians",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "1-timothy",
+  "pos": 54,
+  "t": "NT",
+  "ar": "تيموثاوس الأولى",
+  "en": "1 Timothy",
+  "ch": 6,
+  "chEn": 6
+ },
+ {
+  "slug": "2-timothy",
+  "pos": 55,
+  "t": "NT",
+  "ar": "تيموثاوس الثانية",
+  "en": "2 Timothy",
+  "ch": 4,
+  "chEn": 4
+ },
+ {
+  "slug": "titus",
+  "pos": 56,
+  "t": "NT",
+  "ar": "تيطس",
+  "en": "Titus",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "philemon",
+  "pos": 57,
+  "t": "NT",
+  "ar": "فليمون",
+  "en": "Philemon",
+  "ch": 1,
+  "chEn": 1
+ },
+ {
+  "slug": "hebrews",
+  "pos": 58,
+  "t": "NT",
+  "ar": "العبرانيين",
+  "en": "Hebrews",
+  "ch": 13,
+  "chEn": 13
+ },
+ {
+  "slug": "james",
+  "pos": 59,
+  "t": "NT",
+  "ar": "يعقوب",
+  "en": "James",
+  "ch": 5,
+  "chEn": 5
+ },
+ {
+  "slug": "1-peter",
+  "pos": 60,
+  "t": "NT",
+  "ar": "بطرس الأولى",
+  "en": "1 Peter",
+  "ch": 5,
+  "chEn": 5
+ },
+ {
+  "slug": "2-peter",
+  "pos": 61,
+  "t": "NT",
+  "ar": "بطرس الثانية",
+  "en": "2 Peter",
+  "ch": 3,
+  "chEn": 3
+ },
+ {
+  "slug": "1-john",
+  "pos": 62,
+  "t": "NT",
+  "ar": "يوحنا الأولى",
+  "en": "1 John",
+  "ch": 5,
+  "chEn": 5
+ },
+ {
+  "slug": "2-john",
+  "pos": 63,
+  "t": "NT",
+  "ar": "يوحنا الثانية",
+  "en": "2 John",
+  "ch": 1,
+  "chEn": 1
+ },
+ {
+  "slug": "3-john",
+  "pos": 64,
+  "t": "NT",
+  "ar": "يوحنا الثالثة",
+  "en": "3 John",
+  "ch": 1,
+  "chEn": 1
+ },
+ {
+  "slug": "jude",
+  "pos": 65,
+  "t": "NT",
+  "ar": "يهوذا",
+  "en": "Jude",
+  "ch": 1,
+  "chEn": 1
+ },
+ {
+  "slug": "revelation",
+  "pos": 66,
+  "t": "NT",
+  "ar": "رؤيا يوحنا اللاهوتي",
+  "en": "Revelation",
+  "ch": 22,
+  "chEn": 22
+ }
+]
