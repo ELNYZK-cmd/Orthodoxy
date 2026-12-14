@@ -22,8 +22,11 @@
       // إن بقيت شاشة التحميل بعد انهيار مبكر نعرض سببه بدل شاشة سوداء صامتة
       window.addEventListener('error', function (e) {
         var b = document.getElementById('boot');
-        if (b) b.textContent = 'تعذّر تشغيل الموقع: ' + (e.message || 'خطأ غير معروف');
-      });
+        if (!b) return;
+        var t = e.target;
+        if (t && t !== window && (t.src || t.href)) b.textContent = 'تعذّر تحميل الملف: ' + (t.src || t.href) + ' — الموقع لم يُبنَ أو لم يُنشر بشكل صحيح (يجب نشر مجلد dist الناتج عن npm run build).';
+        else b.textContent = 'تعذّر تشغيل الموقع: ' + (e.message || 'خطأ غير معروف');
+      }, true);
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
